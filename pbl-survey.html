@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBL Preliminary Survey | PBL 初步调查问卷</title>
+<style>
+  :root{
+    --ink:#10203a;
+    --ink-soft:#4a5c78;
+    --muted:#7b8aa3;
+    --line:#e2e8f2;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --brand:#1f4e8c;
+    --brand-deep:#163a69;
+    --brand-soft:#eef3fb;
+    --accent:#c8a253;
+    --ok:#1d7a52;
+    --err:#c0392b;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,32,58,.04), 0 12px 32px -12px rgba(16,32,58,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, #e6eefb 0%, rgba(230,238,251,0) 62%),
+      radial-gradient(900px 460px at 92% 4%, #f7f0e2 0%, rgba(247,240,226,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:blur(12px);
+    background:rgba(245,247,251,.86);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:920px; margin:0 auto; padding:12px 22px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+  }
+  .brandmark{display:flex; align-items:center; gap:11px; min-width:0;}
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--brand) 0%,var(--brand-deep) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.5px;
+    box-shadow:0 4px 12px -4px rgba(31,78,140,.55);
+  }
+  .brandtext{font-size:13.5px;font-weight:650;letter-spacing:.2px;color:var(--brand-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .brandtext span{display:block;font-weight:450;font-size:11.5px;color:var(--muted);letter-spacing:0;}
+  .langtoggle{
+    display:flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px; flex:0 0 auto;
+  }
+  .langtoggle button{
+    border:0; background:transparent; cursor:pointer; font:inherit; font-size:12px; font-weight:600;
+    padding:6px 13px; border-radius:999px; color:var(--ink-soft); transition:.18s;
+  }
+  .langtoggle button[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:0 2px 8px -2px rgba(31,78,140,.5);}
+  .langtoggle button:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+
+  /* ---------- shell ---------- */
+  .wrap{max-width:920px; margin:0 auto; padding:30px 22px 80px;}
+
+  .hero{margin:6px 0 26px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--brand); background:var(--brand-soft); border:1px solid #dbe6f7;
+    padding:5px 12px; border-radius:999px; margin-bottom:14px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  h1{font-size:clamp(24px,4.2vw,33px); line-height:1.25; margin:0 0 10px; letter-spacing:-.015em; font-weight:700; color:var(--brand-deep);}
+  .lede{margin:0; color:var(--ink-soft); font-size:14.5px; max-width:66ch;}
+
+  /* ---------- progress ---------- */
+  .progresscard{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px 18px; margin:24px 0 20px; box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .prog-label{font-size:12px; font-weight:650; color:var(--ink-soft); letter-spacing:.02em; flex:0 0 auto;}
+  .bar{flex:1 1 160px; height:7px; background:#eef1f7; border-radius:99px; overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,var(--brand),#3d7bc4); transition:width .45s cubic-bezier(.4,0,.2,1);}
+  .prog-count{font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted); flex:0 0 auto;}
+
+  /* ---------- form card ---------- */
+  form{display:block;}
+  fieldset{border:0; margin:0; padding:0;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin-bottom:16px; box-shadow:var(--shadow);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .card:focus-within{border-color:#c3d4ee; box-shadow:0 1px 2px rgba(16,32,58,.05), 0 16px 38px -16px rgba(31,78,140,.28);}
+
+  .qhead{display:flex; align-items:flex-start; gap:12px; margin-bottom:6px;}
+  .qnum{
+    flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:1px;
+    background:var(--brand-soft); color:var(--brand); border:1px solid #d9e5f8;
+    display:grid; place-items:center; font-size:12px; font-weight:700;
+  }
+  .qlabel{font-size:15.5px; font-weight:650; color:var(--ink); letter-spacing:-.005em; margin:0;}
+  .qsub{font-size:13px; color:var(--muted); margin:3px 0 0;}
+  .qbody{margin-left:38px;}
+
+  input[type=text], textarea{
+    width:100%; font:inherit; font-size:14.5px; color:var(--ink);
+    background:#fbfcfe; border:1px solid #dde5f1; border-radius:10px;
+    padding:11px 13px; transition:.18s; -webkit-appearance:none;
+  }
+  textarea{resize:vertical; min-height:104px; line-height:1.62;}
+  input[type=text]::placeholder, textarea::placeholder{color:#a6b2c6;}
+  input[type=text]:hover, textarea:hover{border-color:#c9d6e9;}
+  input[type=text]:focus, textarea:focus{
+    outline:none; border-color:var(--brand); background:#fff;
+    box-shadow:0 0 0 3.5px rgba(31,78,140,.11);
+  }
+  .field-err input, .field-err textarea{border-color:var(--err); background:#fef8f7;}
+  .errmsg{display:none; font-size:12.5px; color:var(--err); margin-top:6px; font-weight:550;}
+  .field-err .errmsg{display:block;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;}
+  .chip{
+    border:1px solid #dde5f1; background:#fbfcfe; color:var(--ink-soft); cursor:pointer;
+    font:inherit; font-size:12.5px; font-weight:550; padding:5px 11px; border-radius:999px; transition:.16s;
+  }
+  .chip:hover{border-color:var(--brand); color:var(--brand); background:var(--brand-soft);}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+  .chip[hidden]{display:none;}
+
+  .metaline{display:flex; justify-content:space-between; gap:10px; margin-top:6px; font-size:11.5px; color:var(--muted);}
+  .counter{font-variant-numeric:tabular-nums; margin-left:auto;}
+
+  /* ---------- actions ---------- */
+  .actions{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:22px;}
+  .btn{
+    font:inherit; font-weight:650; font-size:14.5px; cursor:pointer; border-radius:11px;
+    padding:13px 26px; border:1px solid transparent; transition:.18s; display:inline-flex; align-items:center; gap:9px;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,var(--brand) 0%,var(--brand-deep) 100%);
+    color:#fff; box-shadow:0 8px 20px -8px rgba(31,78,140,.65);
+  }
+  .btn-primary:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 12px 26px -8px rgba(31,78,140,.7);}
+  .btn-primary:active:not(:disabled){transform:translateY(0);}
+  .btn-primary:disabled{opacity:.62; cursor:not-allowed; box-shadow:none;}
+  .btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft);}
+  .btn-ghost:hover{border-color:#c9d6e9; color:var(--ink);}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .spinner{
+    width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);
+    border-top-color:#fff; animation:spin .7s linear infinite; display:none;
+  }
+  .is-loading .spinner{display:block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .status{
+    display:none; align-items:flex-start; gap:9px; margin-top:16px;
+    padding:12px 15px; border-radius:11px; font-size:13.5px; line-height:1.5;
+  }
+  .status.show{display:flex;}
+  .status.ok{background:#eff8f3; border:1px solid #c6e6d5; color:var(--ok);}
+  .status.err{background:#fdf3f2; border:1px solid #f2cfca; color:var(--err);}
+
+  .footnote{margin-top:26px; font-size:12px; color:var(--muted); text-align:center; line-height:1.7;}
+  .footnote a{color:var(--brand); text-decoration:none;}
+  .footnote a:hover{text-decoration:underline;}
+
+  /* ---------- success screen ---------- */
+  .done{display:none; text-align:center; padding:34px 22px 10px;}
+  .done.show{display:block; animation:rise .45s cubic-bezier(.2,.7,.3,1);}
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+  .tick{
+    width:62px;height:62px;border-radius:50%;margin:0 auto 18px;
+    background:#eff8f3; border:1px solid #c6e6d5; display:grid; place-items:center;
+  }
+  .tick svg{width:28px;height:28px;stroke:var(--ok);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .done h2{font-size:22px; margin:0 0 8px; color:var(--brand-deep); letter-spacing:-.01em;}
+  .done p{margin:0 auto 22px; color:var(--ink-soft); font-size:14px; max-width:44ch;}
+
+  /* ---------- bilingual ----------
+     Both languages live in the DOM so the toggle switches instantly.
+     The inactive one is display:none so it never takes up space. */
+  [data-lang]{display:none;}
+  html[data-active="en"] [data-lang="en"]{display:revert;}
+  html[data-active="zh"] [data-lang="zh"]{display:revert;}
+  span[data-lang]{display:none;}
+  html[data-active="en"] span[data-lang="en"]{display:inline;}
+  html[data-active="zh"] span[data-lang="zh"]{display:inline;}
+
+  @media (max-width:640px){
+    .wrap{padding:22px 15px 64px;}
+    .card{padding:18px 17px; border-radius:13px;}
+    .qbody{margin-left:0; margin-top:11px;}
+    .topbar-inner{padding:10px 15px;}
+    .brandtext{display:none;}
+    .btn{width:100%; justify-content:center;}
+    .actions{gap:9px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brandmark">
+      <div class="logo">PBL</div>
+      <div class="brandtext">
+        PBL Preliminary Survey
+        <span>PBL 初步调查问卷</span>
+      </div>
+    </div>
+    <div class="langtoggle" role="group" aria-label="Language / 语言">
+      <button type="button" id="btnEn" aria-pressed="true">English</button>
+      <button type="button" id="btnZh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero" id="hero">
+    <div class="eyebrow"><span class="dot"></span><span data-lang="en">Faculty &amp; Division Input</span><span data-lang="zh">教师与学部意见征集</span></div>
+    <h1>
+      <span data-lang="en">Project-Based Learning: Share Your Perspective</span>
+      <span data-lang="zh">项目式学习：分享您的观点</span>
+    </h1>
+    <p class="lede">
+      <span data-lang="en">Three short questions to help us understand how PBL is defined, practised and imagined across our divisions. Your responses will shape the next stage of planning. Takes about 4 minutes.</span>
+      <span data-lang="zh">三个简短问题，帮助我们了解各学部对项目式学习（PBL）的理解、实践与期待。您的回答将用于下一阶段的规划。约需 4 分钟。</span>
+    </p>
+  </div>
+
+  <div class="progresscard" id="progressCard">
+    <span class="prog-label"><span data-lang="en">Progress</span><span data-lang="zh">完成进度</span></span>
+    <span class="bar"><i id="barFill"></i></span>
+    <span class="prog-count" id="progCount">0 / 5</span>
+  </div>
+
+  <form id="pblForm" novalidate>
+
+    <!-- Respondent details -->
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" aria-hidden="true">1</div>
+        <div>
+          <p class="qlabel"><span data-lang="en">Your name</span><span data-lang="zh">您的姓名</span></p>
+          <p class="qsub"><span data-lang="en">As you would like it to appear in the summary report.</span><span data-lang="zh">请填写希望在汇总报告中显示的姓名。</span></p>
+        </div>
+      </div>
+      <div class="qbody">
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80"
+               placeholder="e.g. Li Wei / 李伟">
+        <div class="errmsg" id="errName"><span data-lang="en">Please enter your name.</span><span data-lang="zh">请填写您的姓名。</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" aria-hidden="true">2</div>
+        <div>
+          <p class="qlabel"><span data-lang="en">Your division</span><span data-lang="zh">您所属学部</span></p>
+          <p class="qsub"><span data-lang="en">Division, school or department.</span><span data-lang="zh">学部、学校或部门。</span></p>
+        </div>
+      </div>
+      <div class="qbody">
+        <input type="text" id="division" name="division" autocomplete="organization" maxlength="80"
+               placeholder="e.g. Primary School / 小学部">
+        <div class="chips" id="divChips">
+          <button type="button" class="chip" data-v="Early Years / 幼儿园">Early Years / 幼儿园</button>
+          <button type="button" class="chip" data-v="Primary School / 小学部">Primary / 小学部</button>
+          <button type="button" class="chip" data-v="Middle School / 初中部">Middle / 初中部</button>
+          <button type="button" class="chip" data-v="High School / 高中部">High / 高中部</button>
+          <button type="button" class="chip" data-v="Whole School / 全校">Whole School / 全校</button>
+        </div>
+        <div class="errmsg" id="errDivision"><span data-lang="en">Please enter your division.</span><span data-lang="zh">请填写您所属学部。</span></div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" aria-hidden="true">3</div>
+        <div>
+          <p class="qlabel">
+            <span data-lang="en">How do you define Project-Based Learning (PBL), and what does it mean in your educational context?</span>
+            <span data-lang="zh">您如何定义项目式学习（PBL）？在您的教育情境中，它意味着什么？</span>
+          </p>
+        </div>
+      </div>
+      <div class="qbody">
+        <textarea id="q1" name="q1" maxlength="4000"
+          placeholder="Share your own working definition… / 请分享您实际工作中的定义…"></textarea>
+        <div class="metaline"><span data-lang="en">Your own words are best.</span><span data-lang="zh">用自己的话描述即可。</span><span class="counter" data-for="q1">0 / 4000</span></div>
+        <div class="errmsg" id="errQ1"><span data-lang="en">Please answer this question.</span><span data-lang="zh">请回答此问题。</span></div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" aria-hidden="true">4</div>
+        <div>
+          <p class="qlabel">
+            <span data-lang="en">What past or current PBL experiences, practices, or initiatives have taken place in your division or school?</span>
+            <span data-lang="zh">您的学部或学校过去或现在有哪些 PBL 经验、实践或项目？</span>
+          </p>
+        </div>
+      </div>
+      <div class="qbody">
+        <textarea id="q2" name="q2" maxlength="4000"
+          placeholder="Examples, grade levels, subjects, outcomes… / 示例、年级、学科、成果…"></textarea>
+        <div class="metaline"><span data-lang="en">Concrete examples help.</span><span data-lang="zh">具体的例子更有帮助。</span><span class="counter" data-for="q2">0 / 4000</span></div>
+        <div class="errmsg" id="errQ2"><span data-lang="en">Please answer this question.</span><span data-lang="zh">请回答此问题。</span></div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" aria-hidden="true">5</div>
+        <div>
+          <p class="qlabel">
+            <span data-lang="en">What hopes, goals, or future plans do you have for developing PBL in your division or school?</span>
+            <span data-lang="zh">对于在您的学部或学校发展 PBL，您有哪些期望、目标或未来计划？</span>
+          </p>
+        </div>
+      </div>
+      <div class="qbody">
+        <textarea id="q3" name="q3" maxlength="4000"
+          placeholder="Where would you like PBL to go next? / 您希望 PBL 未来朝哪个方向发展？"></textarea>
+        <div class="metaline"><span data-lang="en">Think 1–3 years ahead.</span><span data-lang="zh">可展望未来 1–3 年。</span><span class="counter" data-for="q3">0 / 4000</span></div>
+        <div class="errmsg" id="errQ3"><span data-lang="en">Please answer this question.</span><span data-lang="zh">请回答此问题。</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="submitBtn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span data-lang="en">Submit response</span><span data-lang="zh">提交问卷</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">
+        <span data-lang="en">Clear form</span><span data-lang="zh">清空表单</span>
+      </button>
+    </div>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <!-- Success -->
+  <div class="done" id="done">
+    <div class="tick">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>
+    </div>
+    <h2><span data-lang="en">Thank you — your response is in.</span><span data-lang="zh">谢谢您，问卷已提交。</span></h2>
+    <p>
+      <span data-lang="en">Your answers have been saved to the shared response pool. You may close this page or submit on behalf of a colleague.</span>
+      <span data-lang="zh">您的回答已保存至共享回复库。您可以关闭此页面，或代同事填写另一份。</span>
+    </p>
+    <button type="button" class="btn btn-primary" id="againBtn">
+      <span data-lang="en">Submit another response</span><span data-lang="zh">再填一份</span>
+    </button>
+  </div>
+
+  <p class="footnote">
+    <span data-lang="en">Responses are stored on a secure server and visible to the PBL planning team only.</span>
+    <span data-lang="zh">回答将保存在安全服务器上，仅 PBL 规划小组可见。</span>
+  </p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://quickform.cn/api/u8gxfly5qj";
+
+  /* ---------------- language ---------------- */
+  var html = document.documentElement;
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+
+  function setLang(lang){
+    html.setAttribute("data-active", lang);
+    html.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.setAttribute("aria-pressed", lang === "en");
+    btnZh.setAttribute("aria-pressed", lang === "zh");
+    try { localStorage.setItem("pbl_survey_lang", lang); } catch(e){}
+  }
+  btnEn.addEventListener("click", function(){ setLang("en"); });
+  btnZh.addEventListener("click", function(){ setLang("zh"); });
+
+  var savedLang = null;
+  try { savedLang = localStorage.getItem("pbl_survey_lang"); } catch(e){}
+  if(!savedLang){
+    savedLang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  }
+  setLang(savedLang === "zh" ? "zh" : "en");
+
+  /* ---------------- fields ---------------- */
+  var form     = document.getElementById("pblForm");
+  var nameEl   = document.getElementById("name");
+  var divEl    = document.getElementById("division");
+  var q1El     = document.getElementById("q1");
+  var q2El     = document.getElementById("q2");
+  var q3El     = document.getElementById("q3");
+  var submitBtn= document.getElementById("submitBtn");
+  var statusEl = document.getElementById("status");
+  var doneEl   = document.getElementById("done");
+  var heroEl   = document.getElementById("hero");
+  var progCard = document.getElementById("progressCard");
+  var barFill  = document.getElementById("barFill");
+  var progCount= document.getElementById("progCount");
+
+  var FIELDS = [
+    { el:nameEl,   err:"errName",     card:nameEl.closest(".card") },
+    { el:divEl,    err:"errDivision", card:divEl.closest(".card") },
+    { el:q1El,     err:"errQ1",       card:q1El.closest(".card") },
+    { el:q2El,     err:"errQ2",       card:q2El.closest(".card") },
+    { el:q3El,     err:"errQ3",       card:q3El.closest(".card") }
+  ];
+
+  /* ---------------- progress ---------------- */
+  function updateProgress(){
+    var filled = 0;
+    FIELDS.forEach(function(f){ if(f.el.value.trim().length > 0) filled++; });
+    barFill.style.width = (filled / FIELDS.length * 100) + "%";
+    progCount.textContent = filled + " / " + FIELDS.length;
+  }
+
+  /* ---------------- counters ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".counter"), function(c){
+    var target = document.getElementById(c.getAttribute("data-for"));
+    function sync(){ c.textContent = target.value.length + " / " + target.getAttribute("maxlength"); }
+    target.addEventListener("input", sync);
+    sync();
+  });
+
+  /* ---------------- division chips ---------------- */
+  document.getElementById("divChips").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip");
+    if(!chip) return;
+    divEl.value = chip.getAttribute("data-v");
+    divEl.dispatchEvent(new Event("input", { bubbles:true }));
+    divEl.focus();
+  });
+
+  /* ---------------- clear errors on input ---------------- */
+  FIELDS.forEach(function(f){
+    f.el.addEventListener("input", function(){
+      if(f.el.value.trim().length > 0){
+        f.card.classList.remove("field-err");
+        f.el.removeAttribute("aria-invalid");
+      }
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  /* ---------------- validation ---------------- */
+  function validate(){
+    var firstBad = null;
+    FIELDS.forEach(function(f){
+      var bad = f.el.value.trim().length === 0;
+      f.card.classList.toggle("field-err", bad);
+      if(bad){
+        f.el.setAttribute("aria-invalid", "true");
+        if(!firstBad) firstBad = f.el;
+      } else {
+        f.el.removeAttribute("aria-invalid");
+      }
+    });
+    if(firstBad){
+      firstBad.focus({ preventScroll:true });
+      firstBad.closest(".card").scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+    return !firstBad;
+  }
+
+  /* ---------------- status ---------------- */
+  function showStatus(kind, enText, zhText){
+    statusEl.className = "status show " + kind;
+    statusEl.innerHTML = '<span data-lang="en"></span><span data-lang="zh"></span>';
+    statusEl.querySelector('[data-lang="en"]').textContent = enText;
+    statusEl.querySelector('[data-lang="zh"]').textContent = zhText;
+  }
+  function hideStatus(){ statusEl.className = "status"; statusEl.innerHTML = ""; }
+
+  /* ---------------- submit ---------------- */
+  var submitting = false;
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(submitting) return;
+    hideStatus();
+
+    if(!validate()) return;
+
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add("is-loading");
+
+    var payload = {
+      name:     nameEl.value.trim(),
+      division: divEl.value.trim(),
+      q1:       q1El.value.trim(),
+      q2:       q2El.value.trim(),
+      q3:       q3El.value.trim()
+    };
+
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 25000) : null;
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+    .then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = JSON.parse(txt); } catch(err){}
+        if(!res.ok){
+          throw new Error((data && (data.message || data.error)) || ("HTTP " + res.status));
+        }
+        return data || { status:"success" };
+      });
+    })
+    .then(function(data){
+      if(data && data.status && data.status !== "success"){
+        throw new Error(data.message || "Submission was not accepted.");
+      }
+      if(timer) clearTimeout(timer);
+      // Success
+      try { localStorage.setItem("pbl_last_submit", new Date().toISOString()); } catch(err){}
+      form.style.display = "none";
+      progCard.style.display = "none";
+      heroEl.style.display = "none";
+      doneEl.classList.add("show");
+      window.scrollTo({ top:0, behavior:"smooth" });
+    })
+    .catch(function(err){
+      if(timer) clearTimeout(timer);
+      var aborted = err && err.name === "AbortError";
+      showStatus(
+        "err",
+        aborted
+          ? "The request timed out. Please check your connection and try again — your answers are still here."
+          : "Could not submit: " + (err.message || "network error") + ". Your answers are still here — please try again.",
+        aborted
+          ? "请求超时。请检查网络后重试——您填写的内容仍保留在页面中。"
+          : "提交失败：" + (err.message || "网络错误") + "。您填写的内容仍保留在页面中，请重试。"
+      );
+    })
+    .then(function(){
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("is-loading");
+    });
+  });
+
+  /* ---------------- clear ---------------- */
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    var isZh = html.getAttribute("data-active") === "zh";
+    if(!window.confirm(isZh ? "确定要清空所有已填写的内容吗？" : "Clear everything you have typed?")) return;
+    form.reset();
+    FIELDS.forEach(function(f){ f.card.classList.remove("field-err"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".counter"), function(c){
+      var t = document.getElementById(c.getAttribute("data-for"));
+      c.textContent = "0 / " + t.getAttribute("maxlength");
+    });
+    hideStatus();
+    updateProgress();
+    nameEl.focus();
+  });
+
+  /* ---------------- submit another ---------------- */
+  document.getElementById("againBtn").addEventListener("click", function(){
+    form.reset();
+    FIELDS.forEach(function(f){ f.card.classList.remove("field-err"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".counter"), function(c){
+      var t = document.getElementById(c.getAttribute("data-for"));
+      c.textContent = "0 / " + t.getAttribute("maxlength");
+    });
+    hideStatus();
+    updateProgress();
+    doneEl.classList.remove("show");
+    form.style.display = "";
+    progCard.style.display = "";
+    heroEl.style.display = "";
+    window.scrollTo({ top:0, behavior:"smooth" });
+    nameEl.focus();
+  });
+
+  /* ---------------- unsaved-changes guard ---------------- */
+  window.addEventListener("beforeunload", function(e){
+    var any = FIELDS.some(function(f){ return f.el.value.trim().length > 0; });
+    if(any && doneEl.classList.contains("show") === false){
+      e.preventDefault();
+      e.returnValue = "";
+      return "";
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
