@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#F7F2E7" />
+<title>Year in Reflection</title>
+<meta name="description" content="A quiet space to look back on the past year and hold a few hopes for the coming one. Nothing is stored." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F7F2E7'/%3E%3Cpath d='M16 5v22M5 16h22M8.6 8.6l14.8 14.8M23.4 8.6L8.6 23.4' stroke='%237E9276' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+/* ============================================================
+   Year in Reflection — design tokens
+   ============================================================ */
+:root {
+  /* Warm ivory ground */
+  --ivory:        #F7F2E7;
+  --ivory-deep:   #F1EADA;
+  --paper:        #FFFCF5;
+  --paper-edge:   #E8DFCC;
+
+  /* Text — all secondary tones clear WCAG AA (4.5:1) on ivory */
+  --ink:          #2E2B26;
+  --ink-soft:     #555046;
+  --ink-faint:    #6E685C;
+
+  /* Muted sage — "Looking Back" */
+  --sage:         #7E9276;
+  --sage-deep:    #5C7055;
+  --sage-wash:    #E7EDE0;
+  --sage-line:    #C3CFB8;
+
+  /* Dusty blue — "Looking Ahead" */
+  --blue:         #7C93A8;
+  --blue-deep:    #566E85;
+  --blue-wash:    #E4EBF1;
+  --blue-line:    #BCCBD8;
+
+  /* Accent for the active section, re-bound per card */
+  --accent:       var(--sage);
+  --accent-deep:  var(--sage-deep);
+  --accent-wash:  var(--sage-wash);
+  --accent-line:  var(--sage-line);
+
+  --radius-lg:    26px;
+  --radius-md:    14px;
+  --radius-sm:    10px;
+
+  --shadow-card:
+    0 1px 2px rgba(46, 43, 38, .04),
+    0 6px 18px -6px rgba(46, 43, 38, .10),
+    0 26px 48px -28px rgba(46, 43, 38, .18);
+  --shadow-soft: 0 1px 2px rgba(46, 43, 38, .05);
+
+  --ease: cubic-bezier(.22, .68, .32, 1);
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+                "Georgia", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC",
+                "Noto Serif", "PT Serif", "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+               "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+               "Noto Sans SC", "Noto Sans", Arial, sans-serif;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Very soft warm vignette — keeps the ivory from feeling flat */
+  background-image:
+    radial-gradient(1200px 620px at 50% -12%, rgba(255, 253, 246, .9), rgba(255, 253, 246, 0) 62%),
+    radial-gradient(900px 500px at 88% 108%, rgba(124, 147, 168, .07), rgba(124, 147, 168, 0) 65%),
+    radial-gradient(900px 500px at 6% 96%, rgba(126, 146, 118, .07), rgba(126, 146, 118, 0) 65%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; margin: 0; }
+
+button, textarea, select, input { font: inherit; color: inherit; }
+
+:where(a) { color: var(--sage-deep); }
+
+/* Visible, calm focus ring everywhere */
+:where(button, a, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: rgba(126, 146, 118, .22); }
+
+/* Utility */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 40px) clamp(16px, 4vw, 28px) clamp(28px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ============================================================
+   Top bar — wordmark + language selector
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: clamp(24px, 6vw, 52px);
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+}
+
+.wordmark svg { width: 20px; height: 20px; color: var(--sage); flex: none; }
+
+.lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang svg { width: 15px; height: 15px; color: var(--ink-faint); flex: none; pointer-events: none; }
+
+.lang select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--paper-edge);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .875rem;
+  padding: 9px 34px 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 40px;
+  box-shadow: var(--shadow-soft);
+  transition: border-color .2s var(--ease), background .2s var(--ease);
+  max-width: 46vw;
+  text-overflow: ellipsis;
+}
+
+.lang select:hover { border-color: var(--sage-line); background: #fffdf8; }
+
+.lang .chev {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px; height: 11px;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+/* ============================================================
+   Views
+   ============================================================ */
+.view { flex: 1 1 auto; display: flex; flex-direction: column; }
+/* `hidden` must win over the layout `display` above */
+.view[hidden], .stage[hidden] { display: none !important; }
+
+/* ---------- Welcome ---------- */
+.welcome {
+  margin: auto;
+  text-align: center;
+  max-width: 30rem;
+  padding: 8px 0 24px;
+  animation: rise .7s var(--ease) both;
+}
+
+.welcome .motif { margin: 0 auto 26px; width: 66px; height: 66px; color: var(--sage); }
+
+.welcome h1 {
+  font-size: clamp(2.05rem, 6.4vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -.015em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.welcome .lede {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  margin: 0 auto 30px;
+  max-width: 26rem;
+  text-wrap: pretty;
+}
+
+.welcome .note {
+  margin: 26px auto 0;
+  max-width: 24rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--ink-faint);
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.welcome .note svg { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--sage); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--sage-deep);
+  --btn-fg: #FBFAF4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: .9375rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .18s var(--ease), background .2s var(--ease),
+              box-shadow .2s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease);
+  box-shadow: 0 1px 2px rgba(46,43,38,.12), 0 8px 18px -12px rgba(46,43,38,.4);
+}
+
+.btn:hover { background: color-mix(in srgb, var(--btn-bg) 88%, #000); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn--primary { padding-inline: 34px; min-height: 52px; font-size: 1rem; }
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink-soft);
+  border-color: var(--paper-edge);
+  box-shadow: none;
+  background: var(--paper);
+}
+.btn--ghost:hover { --btn-fg: var(--ink); border-color: var(--accent-line); background: #fffdf8; }
+
+.btn--quiet {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink-faint);
+  border-color: transparent;
+  box-shadow: none;
+  padding-inline: 14px;
+  min-height: 44px;
+  font-size: .875rem;
+}
+.btn--quiet:hover { --btn-fg: var(--ink-soft); background: rgba(46,43,38,.045); }
+
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: .38;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* ============================================================
+   Reflection stage
+   ============================================================ */
+.stage { display: flex; flex-direction: column; gap: 18px; flex: 1 1 auto; }
+
+/* Section eyebrow + progress */
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  transition: color .45s var(--ease);
+}
+
+.eyebrow .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  transition: background .45s var(--ease);
+  flex: none;
+}
+
+.eyebrow .sep { color: var(--ink-faint); opacity: .55; letter-spacing: .04em; text-transform: none; font-weight: 400; }
+
+.count {
+  font-size: .8125rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+/* Progress rail: one tick per card, two-tone by section */
+.rail {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+  margin-top: -6px;
+}
+
+.rail button {
+  flex: 1 1 0;
+  height: 16px;             /* generous hit area, thin visible bar */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  border-radius: 3px;
+}
+
+.rail button::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--paper-edge);
+  transition: background .3s var(--ease), height .3s var(--ease);
+}
+
+.rail button[data-section="ahead"]::after { background: #E2DED4; }
+.rail button:hover::after { background: var(--paper-edge); filter: brightness(.94); }
+.rail button[data-done="true"]::after { background: var(--accent-line); }
+.rail button[aria-current="true"]::after { height: 5px; background: var(--accent); }
+.rail button:focus-visible { outline-offset: 0; }
+
+/* ---------- The card ---------- */
+.card-area {
+  position: relative;
+  perspective: 1400px;
+}
+
+.card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(26px, 5.4vw, 46px) clamp(22px, 5vw, 46px) clamp(24px, 4.6vw, 38px);
+  min-height: clamp(340px, 52vh, 440px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color .45s var(--ease), box-shadow .45s var(--ease);
+}
+
+/* Thin accent rule along the card's top edge, per section */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--accent) 35%, transparent) 55%,
+    transparent 100%);
+  opacity: .85;
+  transition: background .45s var(--ease);
+}
+
+/* Faint corner motif */
+.card .card-mark {
+  position: absolute;
+  top: clamp(14px, 3vw, 22px);
+  right: clamp(14px, 3vw, 22px);
+  width: clamp(46px, 9vw, 64px);
+  height: clamp(46px, 9vw, 64px);
+  color: var(--accent);
+  opacity: .13;
+  pointer-events: none;
+  transition: color .45s var(--ease), opacity .45s var(--ease);
+}
+
+.card-body { display: flex; flex-direction: column; flex: 1 1 auto; }
+
+.card.is-entering-next { animation: slideNext .46s var(--ease) both; }
+.card.is-entering-prev { animation: slidePrev .46s var(--ease) both; }
+
+@keyframes slideNext {
+  from { opacity: 0; transform: translate3d(26px, 0, 0) rotateY(-2.2deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slidePrev {
+  from { opacity: 0; transform: translate3d(-26px, 0, 0) rotateY(2.2deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Question number — quiet, small */
+.q-index {
+  font-size: .75rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.q-index::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--paper-edge), transparent);
+  max-width: 120px;
+}
+
+.question {
+  font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+  line-height: 1.38;
+  letter-spacing: -.008em;
+  color: var(--ink);
+  margin-bottom: 22px;
+  text-wrap: pretty;
+  max-width: 26em;
+}
+
+/* Answer field */
+.answer-wrap { margin-top: auto; }
+
+.answer-label {
+  display: block;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 9px;
+}
+
+.answer-label .optional {
+  text-transform: none;
+  letter-spacing: .01em;
+  font-size: .8125rem;
+  color: var(--ink-faint);
+  opacity: .85;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  resize: vertical;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--paper-edge);
+  background: #FFFDF7;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.7;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+  box-shadow: inset 0 1px 2px rgba(46,43,38,.025);
+}
+
+.answer::placeholder { color: #78725F; font-style: italic; opacity: 1; }
+
+.answer:hover { border-color: #DDD3BE; }
+
+.answer:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #FFFEFA;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+              inset 0 1px 2px rgba(46,43,38,.02);
+}
+
+.answer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  min-height: 22px;
+  flex-wrap: wrap;
+}
+
+.saved-hint {
+  font-size: .75rem;
+  color: var(--ink-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+}
+.saved-hint.is-on { opacity: 1; }
+.saved-hint svg { width: 13px; height: 13px; color: var(--sage); }
+
+.charcount { font-size: .75rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-left: auto; }
+
+/* ---------- Nav row ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.nav .spacer { flex: 1 1 auto; }
+
+.nav .btn { min-height: 46px; }
+
+.nav .btn--next { min-width: 116px; }
+
+/* Skip link — text button, always available, never nagging */
+.skip {
+  background: none;
+  border: 0;
+  padding: 10px 8px;
+  min-height: 44px;
+  font-size: .875rem;
+  color: var(--ink-faint);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink-faint) 40%, transparent);
+  text-underline-offset: 4px;
+  border-radius: 8px;
+  transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
+  white-space: nowrap;
+}
+.skip:hover { color: var(--ink-soft); text-decoration-color: currentColor; }
+
+/* Small session note under nav */
+.session-note {
+  text-align: center;
+  font-size: .75rem;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  padding: 6px 12px 0;
+  margin: 0;
+}
+
+/* ============================================================
+   Summary view
+   ============================================================ */
+.summary-head {
+  text-align: center;
+  max-width: 32rem;
+  margin: 0 auto clamp(22px, 4vw, 34px);
+  animation: rise .6s var(--ease) both;
+}
+
+.summary-head .motif { width: 44px; height: 44px; color: var(--sage); margin: 0 auto 16px; display: block; }
+
+.summary-head h2 {
+  font-size: clamp(1.7rem, 4.6vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -.012em;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+.summary-head p {
+  color: var(--ink-soft);
+  font-size: .9375rem;
+  line-height: 1.7;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.summary-list { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.summary-list > li { list-style: none; }
+
+.summary-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  padding: 10px 2px 0;
+}
+.summary-section:first-child { padding-top: 0; }
+.summary-section .bar { width: 18px; height: 2px; border-radius: 2px; flex: none; }
+.summary-section[data-section="back"] { color: var(--sage-deep); }
+.summary-section[data-section="back"] .bar { background: var(--sage); }
+.summary-section[data-section="ahead"] { color: var(--blue-deep); margin-top: 8px; }
+.summary-section[data-section="ahead"] .bar { background: var(--blue); }
+
+.summary-item {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-left: 3px solid var(--item-accent, var(--sage-line));
+  border-radius: var(--radius-md);
+  padding: 16px 20px 18px;
+  box-shadow: var(--shadow-soft);
+  animation: rise .5s var(--ease) both;
+}
+
+.summary-item[data-section="ahead"] { --item-accent: var(--blue-line); }
+
+.summary-item .q {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 9px;
+  display: flex;
+  gap: 10px;
+  text-wrap: pretty;
+}
+
+.summary-item .q .n {
+  font-family: var(--font-sans);
+  font-size: .6875rem;
+  letter-spacing: .08em;
+  color: var(--ink-faint);
+  padding-top: 5px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-item .a {
+  margin: 0 0 0 26px;
+  font-size: .9375rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.summary-item .a.is-empty {
+  color: var(--ink-faint);
+  font-style: italic;
+  opacity: .8;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 6px 0 4px;
+}
+
+.summary-actions .btn { flex: 0 1 auto; }
+
+.summary-foot {
+  text-align: center;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: var(--ink-faint);
+  margin: 22px auto 0;
+  max-width: 28rem;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 14px);
+  background: var(--ink);
+  color: #FBF8F0;
+  font-size: .8125rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+
+  .topbar { margin-bottom: 22px; gap: 10px; }
+
+  .card { min-height: 0; border-radius: 22px; }
+
+  .answer { min-height: 116px; font-size: 16px; } /* 16px avoids iOS zoom */
+
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .nav .btn { min-width: 0; padding-inline: 14px; }
+  .nav .btn svg { display: none; }   /* icons can't fit in a half-width button */
+  .nav .spacer { display: none; }
+  .nav .skip { grid-column: 1 / -1; order: 3; text-align: center; }
+
+  .summary-item { padding: 14px 16px 16px; }
+  .summary-item .a { margin-left: 0; }
+  .summary-item .q { gap: 8px; }
+
+  .summary-actions .btn { flex: 1 1 100%; }
+}
+
+@media (max-width: 380px) {
+  .rail { gap: 3px; }
+  .welcome h1 { font-size: 1.85rem; }
+}
+
+/* Short viewports: tighten the card */
+@media (max-height: 640px) and (min-width: 561px) {
+  .card { min-height: 0; padding-block: 26px 22px; }
+  .question { margin-bottom: 16px; }
+  .answer { min-height: 104px; }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card.is-entering-next,
+  .card.is-entering-prev { animation: fadeIn .01ms both; }
+  .btn:hover { transform: none; }
+}
+
+/* High-contrast / forced colors fallback */
+@media (forced-colors: active) {
+  .card, .answer, .summary-item, .btn { border: 1px solid CanvasText; }
+  .rail button::after { background: CanvasText; }
+}
+
+/* Print: let the summary be paper */
+@media print {
+  body { background: #fff; background-image: none; }
+  .topbar, .summary-actions, .toast, .session-note { display: none !important; }
+  .card, .summary-item { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main" id="skip-to-main">Skip to content</a>
+
+<div class="shell">
+
+  <!-- ===================== Top bar ===================== -->
+  <header class="topbar">
+    <div class="wordmark">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3.2v17.6M3.2 12h17.6M5.9 5.9l12.2 12.2M18.1 5.9L5.9 18.1"
+              stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+      </svg>
+      <span data-i18n="wordmark">Year in Reflection</span>
+    </div>
+
+    <div class="lang">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z"
+              stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <label class="sr-only" for="lang-select" data-i18n="langLabel">Language</label>
+      <select id="lang-select">
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ru">Русский</option>
+      </select>
+      <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <main id="main" class="view" tabindex="-1">
+
+    <!-- ===================== Welcome ===================== -->
+    <section class="welcome" id="view-welcome">
+      <svg class="motif" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <!-- sunrise over a low line, with a few quiet rays -->
+        <path d="M32 12v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M18.6 17.4l3.4 3.4M45.4 17.4l-3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+        <circle cx="32" cy="37" r="10.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 46h48" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M15 52h34" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+      </svg>
+
+      <h1 data-i18n="welcomeTitle">A year, held gently.</h1>
+      <p class="lede" data-i18n="welcomeLede">
+        Sixteen quiet questions — some looking back, some looking ahead.
+        Answer as much or as little as you like. There are no right answers here.
+      </p>
+
+      <button class="btn btn--primary" id="begin-btn" type="button">
+        <span data-i18n="begin">Begin reflecting</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h13m0 0-5.5-5.5M18 12l-5.5 5.5" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 10.5V8a4 4 0 1 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="welcomeNote">
+          Everything stays in this browser tab. Nothing is sent anywhere, and nothing is
+          saved — if you refresh the page, your answers will be gone. You can download a copy at the end.
+        </span>
+      </p>
+    </section>
+
+    <!-- ===================== Reflection stage ===================== -->
+    <section class="stage" id="view-cards" hidden>
+      <div class="stage-head">
+        <p class="eyebrow" id="section-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="section-name">Looking Back</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="section-range">1–8</span>
+        </p>
+        <p class="count" id="progress-count" aria-hidden="true">Card 1 of 16</p>
+      </div>
+
+      <div class="rail" id="rail" role="group" aria-label="Cards"></div>
+
+      <div class="card-area">
+        <article class="card" id="card" aria-labelledby="question-text">
+          <svg class="card-mark" id="card-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"></svg>
+          <div class="card-body" id="card-body">
+            <p class="q-index" id="q-index">Question 1</p>
+            <h2 class="question" id="question-text">What is one moment from the past year you want to remember?</h2>
+
+            <div class="answer-wrap">
+              <label class="answer-label" for="answer" id="answer-label">
+                Your answer <span class="optional">(optional)</span>
+              </label>
+              <textarea class="answer" id="answer" rows="5" spellcheck="true"
+                        aria-describedby="answer-hint"></textarea>
+              <div class="answer-foot">
+                <span class="saved-hint" id="answer-hint">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4.5 12.5 9.5 17.5 19.5 7" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="savedHint">Kept for this session</span>
+                </span>
+                <span class="charcount" id="charcount"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="nav">
+        <button class="btn btn--ghost" id="prev-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H6m0 0 5.5-5.5M6 12l5.5 5.5" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="previous">Previous</span>
+        </button>
+
+        <button class="skip" id="skip-btn" type="button" data-i18n="skip">Skip this one</button>
+
+        <span class="spacer" aria-hidden="true"></span>
+
+        <button class="btn btn--next" id="next-btn" type="button">
+          <span data-i18n="next">Next</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h13m0 0-5.5-5.5M18 12l-5.5 5.5" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="session-note" id="session-note">
+        Answers live only in this tab — download them at the end if you'd like to keep them.
+      </p>
+    </section>
+
+    <!-- ===================== Summary ===================== -->
+    <section class="stage" id="view-summary" hidden>
+      <div class="summary-head">
+        <svg class="motif" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M32 51v5M8 32h5M51 32h5" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" opacity=".55"/>
+          <path d="M15 15l3.5 3.5M49 15l-3.5 3.5M15 49l3.5-3.5M49 49l-3.5-3.5"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+          <circle cx="32" cy="32" r="11" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M32 27.5a4.5 4.5 0 1 0 4.4 5.5h-4.4" stroke="currentColor"
+                stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 data-i18n="summaryTitle">Your reflections</h2>
+        <p data-i18n="summaryLede">Here is what you wrote — and what you left open. Both are allowed.</p>
+      </div>
+
+      <ul class="summary-list" id="summary-list"></ul>
+
+      <div class="summary-actions">
+        <button class="btn" id="copy-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M15.5 5.5h-9a2 2 0 0 0-2 2v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="copy">Copy as text</span>
+        </button>
+        <button class="btn" id="download-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.5 16.5v1.8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.8" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="download">Download .txt</span>
+        </button>
+        <button class="btn btn--ghost" id="back-to-cards-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H6m0 0 5.5-5.5M6 12l5.5 5.5" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="backToCards">Keep editing</span>
+        </button>
+      </div>
+
+      <p class="summary-foot" data-i18n="summaryFoot">
+        Nothing here has been saved to a server or to this device. When you close or refresh
+        the tab, these words are gone — unless you download them first.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   1. Content — three complete translations
+   ============================================================ */
+const SECTIONS = ["back", "ahead"];
+
+const I18N = {
+  en: {
+    htmlLang: "en",
+    wordmark: "Year in Reflection",
+    langLabel: "Language",
+    welcomeTitle: "A year, held gently.",
+    welcomeLede:
+      "Sixteen quiet questions — some looking back, some looking ahead. " +
+      "Answer as much or as little as you like. There are no right answers here.",
+    begin: "Begin reflecting",
+    welcomeNote:
+      "Everything stays in this browser tab. Nothing is sent anywhere, and nothing is saved — " +
+      "if you refresh the page, your answers will be gone. You can download a copy at the end.",
+
+    sectionBack: "Looking Back",
+    sectionAhead: "Looking Ahead",
+    cardOf: (n, t) => `Card ${n} of ${t}`,
+    progressLabel: "Progress",
+    goToCard: (n, t) => `Go to card ${n} of ${t}`,
+
+    question: "Question",
+    answerLabel: "Your answer",
+    optional: "(optional)",
+    answerPlaceholder: "Take your time. A few words is plenty.",
+    savedHint: "Kept for this session",
+    chars: (n) => `${n} ${n === 1 ? "character" : "characters"}`,
+
+    previous: "Previous",
+    next: "Next",
+    finish: "Finish",
+    skip: "Skip this one",
+    sessionNote:
+      "Answers live only in this tab — download them at the end if you'd like to keep them.",
+
+    summaryTitle: "Your reflections",
+    summaryLede: "Here is what you wrote — and what you left open. Both are allowed.",
+    emptyAnswer: "Left open",
+    copy: "Copy as text",
+    download: "Download .txt",
+    backToCards: "Keep editing",
+    copied: "Copied to your clipboard.",
+    copyFailed: "Couldn't copy — try downloading instead.",
+    downloaded: "Downloaded. Keep it somewhere kind.",
+    summaryFoot:
+      "Nothing here has been saved to a server or to this device. When you close or refresh " +
+      "the tab, these words are gone — unless you download them first.",
+
+    /* Export document */
+    docTitle: "Year in Reflection",
+    docSubtitle: "A few notes on the past year, and a few hopes for the coming one.",
+    docBack: "Looking Back",
+    docAhead: "Looking Ahead",
+    docEmpty: "(left open)",
+    docFooter: "Reflected in the moment — not stored anywhere.",
+    fileName: "year-in-reflection",
+
+    questions: [
+      "What is one moment from the past year you want to remember?",
+      "What are you proud of, even if nobody else noticed?",
+      "What was difficult, and what helped you get through it?",
+      "What did you learn about yourself?",
+      "Who made your year better, and what would you like to thank them for?",
+      "What brought you joy, comfort, or a sense of belonging?",
+      "What would you like to leave behind?",
+      "If you could say something kind to your past self, what would it be?",
+      "How would you like to feel in the coming year?",
+      "What would you like to make more room for?",
+      "What is one small habit you would like to nurture?",
+      "Which relationship would you like to give more attention to?",
+      "What would you like to try, learn, or explore?",
+      "What boundary could help protect your time or energy?",
+      "When life gets difficult, what would you like to remind yourself?",
+      "What is one gentle promise you would like to make to yourself?"
+    ]
+  },
+
+  zh: {
+    htmlLang: "zh-Hans",
+    wordmark: "岁末回望",
+    langLabel: "语言",
+    welcomeTitle: "慢慢回望这一年",
+    welcomeLede:
+      "十六个安静的问题——有些回望过去，有些望向前路。" +
+      "想写多少就写多少，这里没有标准答案。",
+    begin: "开始回望",
+    welcomeNote:
+      "所有内容都只留在当前这个浏览器标签页里。不会发送到任何地方，也不会被保存——" +
+      "一旦刷新页面，写下的内容就会消失。你可以在最后下载一份副本。",
+
+    sectionBack: "回望",
+    sectionAhead: "展望",
+    cardOf: (n, t) => `第 ${n} 张，共 ${t} 张`,
+    progressLabel: "进度",
+    goToCard: (n, t) => `前往第 ${n} 张，共 ${t} 张`,
+
+    question: "问题",
+    answerLabel: "你的回答",
+    optional: "（可不填）",
+    answerPlaceholder: "慢慢来，几句话就很好。",
+    savedHint: "已留在本次会话中",
+    chars: (n) => `${n} 字`,
+
+    previous: "上一张",
+    next: "下一张",
+    finish: "完成",
+    skip: "跳过这一张",
+    sessionNote: "回答只保存在这个标签页里——如果想留下，请在最后下载。",
+
+    summaryTitle: "你的回望",
+    summaryLede: "这里是你写下的，也是你留下的空白。两者都可以。",
+    emptyAnswer: "留白",
+    copy: "复制文字",
+    download: "下载 .txt",
+    backToCards: "继续修改",
+    copied: "已复制到剪贴板。",
+    copyFailed: "复制没有成功——可以试试下载。",
+    downloaded: "已下载，请好好收着。",
+    summaryFoot:
+      "这里的内容没有保存到服务器，也没有存进这台设备。关闭或刷新标签页后，这些话就会消失——" +
+      "除非你先把它下载下来。",
+
+    docTitle: "岁末回望",
+    docSubtitle: "关于过去一年的一些记录，以及对来年的一些期待。",
+    docBack: "回望",
+    docAhead: "展望",
+    docEmpty: "（留白）",
+    docFooter: "写在当下，未曾存于别处。",
+    fileName: "suimo-huiwang",
+
+    questions: [
+      "过去这一年里，有哪一个瞬间是你想记住的？",
+      "有什么事情让你为自己感到骄傲，哪怕别人并没有注意到？",
+      "哪件事最难，又是什么帮你走了过来？",
+      "你对自己有了什么新的了解？",
+      "谁让你的这一年变得更好？你想谢谢对方什么？",
+      "什么曾带给你喜悦、安慰，或一种归属感？",
+      "有什么是你想留在身后的？",
+      "如果能对过去的自己说一句温柔的话，你会说什么？",
+      "你希望自己在接下来的一年里，有怎样的感受？",
+      "你想为哪些事情腾出更多空间？",
+      "有哪一个微小的习惯，是你想慢慢养成的？",
+      "你想把更多的心思，放在哪一段关系上？",
+      "有什么是你想尝试、学习或去探索的？",
+      "设立怎样的界限，能更好地守护你的时间与精力？",
+      "当生活变得艰难时，你希望提醒自己什么？",
+      "你想对自己许下一个怎样温柔的承诺？"
+    ]
+  },
+
+  ru: {
+    htmlLang: "ru",
+    wordmark: "Год в размышлениях",
+    langLabel: "Язык",
+    welcomeTitle: "Год, взятый бережно.",
+    welcomeLede:
+      "Шестнадцать тихих вопросов — одни оглядываются назад, другие смотрят вперёд. " +
+      "Отвечайте столько, сколько хочется. Правильных ответов здесь нет.",
+    begin: "Начать размышление",
+    welcomeNote:
+      "Всё остаётся только в этой вкладке браузера. Ничего никуда не отправляется и не сохраняется — " +
+      "если обновить страницу, ответы исчезнут. В конце можно скачать копию.",
+
+    sectionBack: "Взгляд назад",
+    sectionAhead: "Взгляд вперёд",
+    cardOf: (n, t) => `Карточка ${n} из ${t}`,
+    progressLabel: "Прогресс",
+    goToCard: (n, t) => `Перейти к карточке ${n} из ${t}`,
+
+    question: "Вопрос",
+    answerLabel: "Ваш ответ",
+    optional: "(не обязательно)",
+    answerPlaceholder: "Не спешите. Нескольких слов вполне достаточно.",
+    savedHint: "Сохранено до конца сеанса",
+    chars: (n) => {
+      const mod10 = n % 10, mod100 = n % 100;
+      let word = "символов";
+      if (mod10 === 1 && mod100 !== 11) word = "символ";
+      else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) word = "символа";
+      return `${n} ${word}`;
+    },
+
+    previous: "Назад",
+    next: "Далее",
+    finish: "Завершить",
+    skip: "Пропустить",
+    sessionNote: "Ответы живут только в этой вкладке — скачайте их в конце, если захотите сохранить.",
+
+    summaryTitle: "Ваши размышления",
+    summaryLede: "Здесь и то, что вы написали, и то, что оставили открытым. И то и другое — можно.",
+    emptyAnswer: "Оставлено открытым",
+    copy: "Скопировать текст",
+    download: "Скачать .txt",
+    backToCards: "Вернуться к правке",
+    copied: "Скопировано в буфер обмена.",
+    copyFailed: "Не удалось скопировать — попробуйте скачать файл.",
+    downloaded: "Скачано. Пусть останется в надёжном месте.",
+    summaryFoot:
+      "Ничего из этого не сохранено ни на сервере, ни на этом устройстве. Когда вы закроете " +
+      "или обновите вкладку, эти слова исчезнут — если только вы не скачаете их заранее.",
+
+    docTitle: "Год в размышлениях",
+    docSubtitle: "Несколько заметок о прошедшем годе и несколько надежд на год грядущий.",
+    docBack: "Взгляд назад",
+    docAhead: "Взгляд вперёд",
+    docEmpty: "(оставлено открытым)",
+    docFooter: "Записано в моменте — нигде не сохранено.",
+    fileName: "god-v-razmyshleniyah",
+
+    questions: [
+      "Какой момент прошедшего года вы хотите запомнить?",
+      "Чем вы гордитесь, даже если этого никто не заметил?",
+      "Что было трудно и что помогло вам это пережить?",
+      "Что вы узнали о себе?",
+      "Кто сделал ваш год лучше и за что вы хотите его поблагодарить?",
+      "Что приносило вам радость, тепло или чувство принадлежности?",
+      "Что вам хотелось бы оставить позади?",
+      "Что доброе вы сказали бы себе прежнему?",
+      "Как вам хотелось бы себя чувствовать в наступающем году?",
+      "Для чего вам хотелось бы освободить больше места?",
+      "Какую небольшую привычку вам хотелось бы взрастить?",
+      "Каким отношениям вам хотелось бы уделить больше внимания?",
+      "Что вам хотелось бы попробовать, узнать или исследовать?",
+      "Какая граница помогла бы защитить ваше время или силы?",
+      "Что вам хотелось бы себе напомнить, когда станет трудно?",
+      "Какое мягкое обещание вы хотели бы дать себе?"
+    ]
+  }
+};
+
+/* Which cards belong to which section (1-based indices) */
+const CARD_SECTION = [
+  ...Array(8).fill("back"),
+  ...Array(8).fill("ahead")
+];
+const TOTAL = CARD_SECTION.length;
+
+/* ============================================================
+   2. State — session only, never persisted
+   ============================================================ */
+const state = {
+  lang: "en",
+  index: 0,                                  // 0-based card index
+  answers: Array(TOTAL).fill(""),            // answers are language-independent
+  visited: false
+};
+
+const el = (id) => document.getElementById(id);
+
+const dom = {
+  skipToMain: el("skip-to-main"),
+  langSelect: el("lang-select"),
+  viewWelcome: el("view-welcome"),
+  viewCards: el("view-cards"),
+  viewSummary: el("view-summary"),
+  beginBtn: el("begin-btn"),
+  sectionEyebrow: el("section-eyebrow"),
+  sectionName: el("section-name"),
+  sectionRange: el("section-range"),
+  progressCount: el("progress-count"),
+  rail: el("rail"),
+  card: el("card"),
+  cardMark: el("card-mark"),
+  qIndex: el("q-index"),
+  questionText: el("question-text"),
+  answerLabel: el("answer-label"),
+  answer: el("answer"),
+  answerHint: el("answer-hint"),
+  charcount: el("charcount"),
+  prevBtn: el("prev-btn"),
+  nextBtn: el("next-btn"),
+  skipBtn: el("skip-btn"),
+  sessionNote: el("session-note"),
+  summaryList: el("summary-list"),
+  copyBtn: el("copy-btn"),
+  downloadBtn: el("download-btn"),
+  backToCardsBtn: el("back-to-cards-btn"),
+  toast: el("toast")
+};
+
+const t = () => I18N[state.lang];
+
+/* Section → accent CSS variable binding */
+function applySectionAccent(section) {
+  const root = document.documentElement;
+  const back = section === "back";
+  root.style.setProperty("--accent", back ? "var(--sage)" : "var(--blue)");
+  root.style.setProperty("--accent-deep", back ? "var(--sage-deep)" : "var(--blue-deep)");
+  root.style.setProperty("--accent-wash", back ? "var(--sage-wash)" : "var(--blue-wash)");
+  root.style.setProperty("--accent-line", back ? "var(--sage-line)" : "var(--blue-line)");
+}
+
+/* Decorative corner marks — a leaf for looking back, a rising arc for looking ahead */
+const MARKS = {
+  back: `<path d="M12 52c0-22 14-36 40-40-2 26-16 40-38 40Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+         <path d="M14 50C26 40 38 30 50 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`,
+  ahead: `<path d="M8 46h48" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M18 46a14 14 0 0 1 28 0" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M32 22v-6M19 27l-4-4M45 27l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+          <path d="M14 53h36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>`
+};
+
+/* ============================================================
+   3. Rendering
+   ============================================================ */
+function showView(name) {
+  dom.viewWelcome.hidden = name !== "welcome";
+  dom.viewCards.hidden = name !== "cards";
+  dom.viewSummary.hidden = name !== "summary";
+  document.body.dataset.view = name;
+}
+
+function renderStaticLabels() {
+  const dict = t();
+  document.documentElement.lang = dict.htmlLang;
+  document.title = dict.wordmark;
+
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.dataset.i18n;
+    if (typeof dict[key] === "string") node.textContent = dict[key];
+  });
+
+  dom.answer.placeholder = dict.answerPlaceholder;
+  dom.answer.setAttribute("aria-label", `${dict.question} ${state.index + 1}: ${dict.questions[state.index]}`);
+  dom.rail.setAttribute("aria-label", dict.progressLabel);
+  dom.sessionNote.textContent = dict.sessionNote;
+  dom.skipToMain.textContent = dict.skip;
+}
+
+function renderRail() {
+  const dict = t();
+  dom.rail.replaceChildren();
+  for (let i = 0; i < TOTAL; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.section = CARD_SECTION[i];
+    b.dataset.done = String(state.answers[i].trim().length > 0);
+    if (i === state.index) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+    b.setAttribute("aria-label", dict.goToCard(i + 1, TOTAL));
+    b.addEventListener("click", () => goTo(i));
+    dom.rail.appendChild(b);
+  }
+}
+
+function renderCard(direction = "none") {
+  const dict = t();
+  const section = CARD_SECTION[state.index];
+  const isAhead = section === "ahead";
+
+  applySectionAccent(section);
+  dom.cardMark.innerHTML = MARKS[section];
+
+  dom.sectionName.textContent = isAhead ? dict.sectionAhead : dict.sectionBack;
+  dom.sectionRange.textContent = isAhead ? "9–16" : "1–8";
+  dom.sectionRange.hidden = false;
+
+  dom.progressCount.textContent = dict.cardOf(state.index + 1, TOTAL);
+  dom.qIndex.textContent = `${dict.question} ${state.index + 1}`;
+  dom.questionText.textContent = dict.questions[state.index];
+
+  dom.answerLabel.innerHTML =
+    `${escapeHtml(dict.answerLabel)} <span class="optional">${escapeHtml(dict.optional)}</span>`;
+  dom.answer.value = state.answers[state.index];
+  dom.answer.setAttribute("aria-label",
+    `${dict.question} ${state.index + 1}: ${dict.questions[state.index]}`);
+  updateCharcount();
+
+  const atStart = state.index === 0;
+  const atEnd = state.index === TOTAL - 1;
+
+  dom.prevBtn.disabled = atStart;
+  dom.nextBtn.querySelector("span[data-i18n]").textContent = atEnd ? dict.finish : dict.next;
+  dom.nextBtn.setAttribute("aria-label", atEnd ? dict.finish : dict.next);
+
+  renderRail();
+
+  if (direction !== "none") {
+    dom.card.classList.remove("is-entering-next", "is-entering-prev");
+    void dom.card.offsetWidth; /* restart animation */
+    dom.card.classList.add(direction === "next" ? "is-entering-next" : "is-entering-prev");
+  }
+}
+
+function updateCharcount() {
+  const n = state.answers[state.index].length;
+  dom.charcount.textContent = n ? t().chars(n) : "";
+}
+
+/* ============================================================
+   4. Navigation
+   ============================================================ */
+function goTo(index, { focusAnswer = false } = {}) {
+  const next = Math.max(0, Math.min(TOTAL - 1, index));
+  const direction = next > state.index ? "next" : next < state.index ? "prev" : "none";
+  state.index = next;
+
+  if (document.body.dataset.view === "summary") {
+    showView("cards");
+    applySectionAccent(CARD_SECTION[state.index]);
+  }
+  renderCard(direction);
+
+  if (focusAnswer) dom.answer.focus({ preventScroll: true });
+}
+
+function next() {
+  if (state.index === TOTAL - 1) return showSummary();
+  goTo(state.index + 1);
+}
+
+function prev() {
+  if (state.index === 0) return;
+  goTo(state.index - 1);
+}
+
+function skip() {
+  /* Skipping never erases anything — it simply moves on. */
+  next();
+}
+
+/* ============================================================
+   5. Summary + export
+   ============================================================ */
+function showSummary() {
+  const dict = t();
+  applySectionAccent("back");
+  renderSummary();
+  showView("summary");
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  dom.viewSummary.setAttribute("tabindex", "-1");
+  dom.viewSummary.focus?.({ preventScroll: true });
+}
+
+function renderSummary() {
+  const dict = t();
+  dom.summaryList.replaceChildren();
+
+  let lastSection = null;
+  for (let i = 0; i < TOTAL; i++) {
+    const section = CARD_SECTION[i];
+    if (section !== lastSection) {
+      lastSection = section;
+      const headLi = document.createElement("li");
+      headLi.className = "summary-section";
+      headLi.dataset.section = section;
+      headLi.setAttribute("aria-hidden", "true");
+      headLi.innerHTML =
+        `<span class="bar"></span>` +
+        `<span>${escapeHtml(section === "back" ? dict.docBack : dict.docAhead)}</span>`;
+      dom.summaryList.appendChild(headLi);
+    }
+
+    const li = document.createElement("li");
+    li.className = "summary-item";
+    li.dataset.section = section;
+    li.style.animationDelay = `${Math.min(i * 26, 320)}ms`;
+
+    const q = document.createElement("p");
+    q.className = "q";
+    const n = document.createElement("span");
+    n.className = "n";
+    n.textContent = String(i + 1).padStart(2, "0");
+    const qt = document.createElement("span");
+    qt.textContent = dict.questions[i];
+    q.append(n, qt);
+
+    const a = document.createElement("p");
+    a.className = "a";
+    const text = state.answers[i].trim();
+    if (text) {
+      a.textContent = text;
+    } else {
+      a.textContent = dict.emptyAnswer;
+      a.classList.add("is-empty");
+    }
+
+    li.append(q, a);
+    dom.summaryList.appendChild(li);
+  }
+}
+
+/* Build the plain-text document in the currently selected language */
+function buildExportText() {
+  const dict = t();
+  const line = "─".repeat(46);
+  const out = [];
+
+  out.push(dict.docTitle.toUpperCase());
+  out.push(dict.docSubtitle);
+  out.push("");
+  out.push(line);
+
+  let lastSection = null;
+  for (let i = 0; i < TOTAL; i++) {
+    const section = CARD_SECTION[i];
+    if (section !== lastSection) {
+      lastSection = section;
+      out.push("");
+      out.push((section === "back" ? dict.docBack : dict.docAhead).toUpperCase());
+      out.push("");
+    }
+    const text = state.answers[i].trim();
+    out.push(`${i + 1}. ${dict.questions[i]}`);
+    if (text) {
+      text.split("\n").forEach((l) => out.push(`   ${l}`));
+    } else {
+      out.push(`   ${dict.docEmpty}`);
+    }
+    out.push("");
+  }
+
+  out.push(line);
+  out.push(dict.docFooter);
+  out.push("");
+
+  return out.join("\n");
+}
+
+async function copyText() {
+  const text = buildExportText();
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      /* Fallback for file:// or older browsers */
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (!ok) throw new Error("execCommand failed");
+    }
+    toast(t().copied);
+  } catch (err) {
+    toast(t().copyFailed);
+  }
+}
+
+function downloadText() {
+  const dict = t();
+  const text = buildExportText();
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${dict.fileName}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast(dict.downloaded);
+}
+
+/* ============================================================
+   6. Language switching
+   ============================================================ */
+function setLanguage(lang) {
+  if (!I18N[lang]) return;
+  state.lang = lang;
+  dom.langSelect.value = lang;
+
+  renderStaticLabels();
+
+  const view = document.body.dataset.view;
+  if (view === "cards") renderCard("none");
+  if (view === "summary") renderSummary();
+}
+
+/* ============================================================
+   7. Helpers
+   ============================================================ */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+let toastTimer = null;
+function toast(message) {
+  dom.toast.textContent = message;
+  dom.toast.classList.add("is-on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => dom.toast.classList.remove("is-on"), 2600);
+}
+
+/* ============================================================
+   8. Wiring
+   ============================================================ */
+dom.beginBtn.addEventListener("click", () => {
+  state.visited = true;
+  applySectionAccent(CARD_SECTION[state.index]);
+  showView("cards");
+  renderCard("none");
+  window.scrollTo({ top: 0, behavior: "auto" });
+  dom.answer.focus({ preventScroll: true });
+});
+
+/* Returning to the welcome screen keeps the current card and all answers. */
+dom.viewWelcome.addEventListener("click", (e) => {
+  if (e.target.closest("#begin-btn")) return;
+  if (!state.visited) return;
+  showView("cards");
+  renderCard("none");
+});
+
+dom.prevBtn.addEventListener("click", prev);
+dom.nextBtn.addEventListener("click", next);
+dom.skipBtn.addEventListener("click", skip);
+
+dom.answer.addEventListener("input", () => {
+  state.answers[state.index] = dom.answer.value;
+  updateCharcount();
+
+  /* Quiet confirmation, then fade out */
+  const hasText = dom.answer.value.trim().length > 0;
+  dom.answerHint.classList.toggle("is-on", hasText);
+  clearTimeout(dom.answerHint._timer);
+  if (hasText) {
+    dom.answerHint._timer = setTimeout(() => dom.answerHint.classList.remove("is-on"), 1800);
+  }
+
+  /* Keep the rail's "answered" state in sync */
+  const tick = dom.rail.children[state.index];
+  if (tick) tick.dataset.done = String(hasText);
+});
+
+dom.answer.addEventListener("keydown", (e) => {
+  /* Ctrl/Cmd + Enter moves on — a small convenience, never required */
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+    e.preventDefault();
+    next();
+  }
+});
+
+dom.langSelect.addEventListener("change", (e) => setLanguage(e.target.value));
+
+dom.copyBtn.addEventListener("click", copyText);
+dom.downloadBtn.addEventListener("click", downloadText);
+dom.backToCardsBtn.addEventListener("click", () => {
+  showView("cards");
+  renderCard("none");
+  dom.answer.focus({ preventScroll: true });
+});
+
+/* Global keyboard shortcuts on the card view */
+document.addEventListener("keydown", (e) => {
+  if (document.body.dataset.view !== "cards") return;
+  const tag = (e.target.tagName || "").toLowerCase();
+  const typing = tag === "textarea" || tag === "input" || tag === "select";
+
+  if (typing) return;
+
+  if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+});
+
+/* Leave-a-warning: answers are session-only. Browsers show a generic prompt. */
+window.addEventListener("beforeunload", (e) => {
+  const anyAnswer = state.answers.some((a) => a.trim().length > 0);
+  if (!anyAnswer) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+
+/* Boot */
+document.body.dataset.view = "welcome";
+renderStaticLabels();
+applySectionAccent("back");
+</script>
+</body>
+</html>
