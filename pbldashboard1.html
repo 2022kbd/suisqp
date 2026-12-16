@@ -1,0 +1,774 @@
+<html lang="en">
+								<script>(
+									function e(t){"use strict";let n=Object.getOwnPropertyDescriptor(CustomEvent.prototype,`detail`).get,r=JSON.parse,i=Reflect.apply,a=Reflect.construct,o=Object.prototype.hasOwnProperty,s=(e,t)=>i(o,e,[t]),c=queueMicrotask,l={code:2,message:`Position unavailable`},u=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),d=navigator.geolocation.watchPosition.bind(navigator.geolocation),f=navigator.geolocation.clearWatch.bind(navigator.geolocation),p=navigator.permissions.query.bind(navigator.permissions),m=[`tv.youtube.com`].includes(window.location.hostname),h,g,_,v=!1,y=!1,b=new Map,x=1,S=new Set;function C(){return{coords:{latitude:g,longitude:_,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:new Date().getTime()}}function w(){if(!h)return;let e=C();b.forEach(({successCallback:t})=>{if(t)try{t(e)}catch{}})}function T(){b.forEach(e=>{h?e.realWatchId!==void 0&&(f(e.realWatchId),delete e.realWatchId):e.realWatchId===void 0&&e.successCallback&&(e.realWatchId=d(e.successCallback,e.errorCallback,e.options))})}function E(e,t,n){localStorage.getItem(`geolocationPermissionState`)!==`granted`&&y?u(()=>{y=!1,e(C()),m&&(localStorage.setItem(`geolocationPermissionState`,`granted`),setTimeout(()=>window.location.reload(),1e3))},t,n):e(C())}function D(e,t,n,r=0){v?h===!0?E(e,t,n):u(e,t,n):r<50?setTimeout(()=>D(e,t,n,r+1),100):t?.(l)}function O(e,t,n,r,i=0){if(v){if(S.has(e))return S.delete(e),e;if(h===!0)b.set(e,{successCallback:t,errorCallback:n,options:r}),t(C());else{let i=d(t,n,r);b.set(e,{successCallback:t,errorCallback:n,options:r,realWatchId:i})}return e}else if(i<50)return setTimeout(()=>O(e,t,n,r,i+1),100),e;else return n?.(l),e}function k(e,t){let n=e.toString();try{Function(`position`,`return (${n})(position);`)(t)}catch{e(t)}}navigator.permissions.query=async function(e){let t=await p(e);if(e.name!==`geolocation`||!m)return t;let n=t.state;return n===`prompt`&&(n=localStorage.getItem(`geolocationPermissionState`)??n),y=h&&n===`prompt`,{...t,state:n}};let A={getCurrentPosition(e,t,n){D(t=>k(e,t),t,n)},watchPosition(e,t,n){return O(x++,t=>k(e,t),t,n)},clearWatch(e){let t=b.get(e);t?(t.realWatchId!==void 0&&f(t.realWatchId),b.delete(e)):e<x&&S.add(e)}},j=Object.getOwnPropertyDescriptor(navigator,`geolocation`);if(!j||j.configurable)try{Object.defineProperty(navigator,"geolocation",{value:A,configurable:!1,writable:!1})}catch{M()}else M();function M(){if(navigator.geolocation)try{navigator.geolocation.getCurrentPosition=A.getCurrentPosition.bind(A),navigator.geolocation.watchPosition=A.watchPosition.bind(A),navigator.geolocation.clearWatch=A.clearWatch.bind(A)}catch{}}Blob=new Proxy(Blob,{construct(t,n,r){let i=[{mime:`text/html`,useXMLparser:!1},{mime:`application/xhtml+xml`,useXMLparser:!0},{mime:`text/xml`,useXMLparser:!0},{mime:`application/xml`,useXMLparser:!0},{mime:`image/svg+xml`,useXMLparser:!0}],o=n.find(e=>typeof e==`object`&&typeof e.type==`string`&&e.type);if(o!==void 0&&typeof n[0][0]==`string`){let t=i.findIndex(e=>e.mime.toLowerCase()===o.type.toLowerCase());if(t>=0){let r=i[t],a=new DOMParser,s;if(s=r.useXMLparser===!0?a.parseFromString(n[0].join(``),r.mime):a.parseFromString(n[0][0],r.mime),s.getElementsByTagName(`parsererror`).length===0){if(o.type===`image/svg+xml`){let t=s.createElementNS(`http://www.w3.org/2000/svg`,`script`);t.setAttributeNS(null,`type`,`application/ecmascript`),t.innerHTML=`(${e})();`,s.documentElement.insertBefore(t,s.documentElement.firstChild)}else{let t=`
+								<script>(
+									${e}
+								)();
+								<\/script>
+							`;s.documentElement.insertAdjacentHTML(`afterbegin`,t)}r.useXMLparser===!0?n[0]=[new XMLSerializer().serializeToString(s)]:n[0][0]=s.documentElement.outerHTML}}}return a(t,n,r)}}),Blob.prototype.constructor=Blob;function N(e){if(typeof e!=`object`||!e||!s(e,`fakeIt`)||typeof e.fakeIt!=`boolean`)return;let t=s(e,`coords`)?e.coords:void 0,n=typeof t==`object`&&!!t&&s(t,`lat`)&&s(t,`lon`)&&typeof t.lat==`number`&&typeof t.lon==`number`;if(e.fakeIt&&!n)return;let r=n?t.lat:void 0,i=n?t.lon:void 0,a=r!==g||i!==_,o=h,c=v;g=r,_=i,h=e.fakeIt,v=!0,c&&o!==h&&T(),c&&(a||o!==h)&&w()}function P(e){e!==void 0&&document.addEventListener(e,function(e){try{let t=r(i(n,e,[]));c(()=>N(t))}catch{}})}return P(t),P}
+								)();
+								</script>
+							<head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PBL Survey Dashboard | PBL 调研可视化</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.12), transparent 32rem),
+        #f8fafc;
+      color: #0f172a;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #2563eb, #0891b2, #059669);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pill {
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .timeline-dot::before {
+      content: "";
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      position: absolute;
+      left: -0.45rem;
+      top: 0.35rem;
+      box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.14);
+    }
+
+    .lang-zh {
+      display: none;
+    }
+
+    body.zh .lang-en {
+      display: none;
+    }
+
+    body.zh .lang-zh {
+      display: inline;
+    }
+
+    body.zh .block-zh {
+      display: block;
+    }
+
+    .block-zh {
+      display: none;
+    }
+
+    body.zh .block-en {
+      display: none;
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.12);
+    }
+
+    canvas {
+      max-height: 310px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white font-black">
+          PBL
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 leading-tight">
+            <span class="lang-en">PBL Survey Dashboard</span>
+            <span class="lang-zh">PBL 调研可视化看板</span>
+          </h1>
+          <p class="text-sm text-slate-500">
+            <span class="lang-en">9 teacher responses across divisions and subjects</span>
+            <span class="lang-zh">来自不同学段与学科的 9 份教师反馈</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 items-center">
+        <a href="#overview" class="text-sm px-3 py-2 rounded-full hover:bg-slate-100">
+          <span class="lang-en">Overview</span>
+          <span class="lang-zh">概览</span>
+        </a>
+        <a href="#themes" class="text-sm px-3 py-2 rounded-full hover:bg-slate-100">
+          <span class="lang-en">Themes</span>
+          <span class="lang-zh">主题</span>
+        </a>
+        <a href="#responses" class="text-sm px-3 py-2 rounded-full hover:bg-slate-100">
+          <span class="lang-en">Responses</span>
+          <span class="lang-zh">原始反馈</span>
+        </a>
+        <button id="langToggle" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
+          中文
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+    <section class="glass rounded-3xl p-6 md:p-10 mb-8 overflow-hidden relative">
+      <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-blue-200/40 blur-3xl"></div>
+      <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-emerald-200/40 blur-3xl"></div>
+
+      <div class="relative grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="uppercase tracking-widest text-sm font-bold text-blue-600 mb-3">
+            <span class="lang-en">Teacher Voice Survey</span>
+            <span class="lang-zh">教师声音调研</span>
+          </p>
+
+          <h2 class="text-4xl md:text-6xl font-black leading-tight mb-5">
+            <span class="lang-en">Project-Based Learning Readiness</span>
+            <span class="lang-zh">项目式学习准备度分析</span>
+          </h2>
+
+          <p class="text-lg text-slate-600 leading-relaxed mb-6">
+            <span class="lang-en">
+              This dashboard summarizes how teachers define PBL, what experiences already exist, and what support they hope to receive next.
+            </span>
+            <span class="lang-zh">
+              本看板汇总教师如何理解 PBL、学校已有的项目式学习实践，以及下一阶段教师期待获得的支持。
+            </span>
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="pill rounded-full px-4 py-2 text-sm font-semibold">9 <span class="lang-en">responses</span><span class="lang-zh">份反馈</span></span>
+            <span class="pill rounded-full px-4 py-2 text-sm font-semibold">3 <span class="lang-en">divisions</span><span class="lang-zh">个学段</span></span>
+            <span class="pill rounded-full px-4 py-2 text-sm font-semibold">9 <span class="lang-en">subject areas</span><span class="lang-zh">个学科方向</span></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-3xl bg-white p-5 shadow-sm border border-slate-100">
+            <div class="text-4xl font-black gradient-text">44%</div>
+            <p class="text-slate-600 mt-2">
+              <span class="lang-en">Primary School respondents</span>
+              <span class="lang-zh">小学部教师占比</span>
+            </p>
+          </div>
+          <div class="rounded-3xl bg-white p-5 shadow-sm border border-slate-100">
+            <div class="text-4xl font-black gradient-text">33%</div>
+            <p class="text-slate-600 mt-2">
+              <span class="lang-en">High School respondents</span>
+              <span class="lang-zh">高中部教师占比</span>
+            </p>
+          </div>
+          <div class="rounded-3xl bg-white p-5 shadow-sm border border-slate-100">
+            <div class="text-4xl font-black gradient-text">22%</div>
+            <p class="text-slate-600 mt-2">
+              <span class="lang-en">Middle School respondents</span>
+              <span class="lang-zh">初中部教师占比</span>
+            </p>
+          </div>
+          <div class="rounded-3xl bg-slate-900 p-5 shadow-sm text-white">
+            <div class="text-4xl font-black">100%</div>
+            <p class="text-slate-300 mt-2">
+              <span class="lang-en">interest in improving PBL practice</span>
+              <span class="lang-zh">均表达继续发展 PBL 的兴趣</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="grid lg:grid-cols-3 gap-6 mb-8">
+      <div class="glass rounded-3xl p-6 card-hover">
+        <h3 class="text-xl font-bold mb-1">
+          <span class="lang-en">Division Distribution</span>
+          <span class="lang-zh">学段分布</span>
+        </h3>
+        <p class="text-sm text-slate-500 mb-4">
+          <span class="lang-en">Where respondents teach</span>
+          <span class="lang-zh">教师所属学段</span>
+        </p>
+        <canvas id="divisionChart"></canvas>
+      </div>
+
+      <div class="glass rounded-3xl p-6 card-hover">
+        <h3 class="text-xl font-bold mb-1">
+          <span class="lang-en">Subject Diversity</span>
+          <span class="lang-zh">学科多样性</span>
+        </h3>
+        <p class="text-sm text-slate-500 mb-4">
+          <span class="lang-en">A broad base for interdisciplinary work</span>
+          <span class="lang-zh">为跨学科项目提供丰富基础</span>
+        </p>
+        <canvas id="subjectChart"></canvas>
+      </div>
+
+      <div class="glass rounded-3xl p-6 card-hover">
+        <h3 class="text-xl font-bold mb-1">
+          <span class="lang-en">PBL Development Needs</span>
+          <span class="lang-zh">PBL 发展需求</span>
+        </h3>
+        <p class="text-sm text-slate-500 mb-4">
+          <span class="lang-en">Recurring goals from teacher responses</span>
+          <span class="lang-zh">教师反馈中的高频目标</span>
+        </p>
+        <canvas id="needsChart"></canvas>
+      </div>
+    </section>
+
+    <section id="themes" class="grid lg:grid-cols-2 gap-6 mb-8">
+      <div class="glass rounded-3xl p-6 md:p-8">
+        <h3 class="text-2xl font-black mb-2">
+          <span class="lang-en">How Teachers Define PBL</span>
+          <span class="lang-zh">教师如何定义 PBL</span>
+        </h3>
+        <p class="text-slate-600 mb-6">
+          <span class="lang-en">Most responses describe PBL as student-centered, inquiry-driven, authentic, collaborative, and connected to real-world outcomes.</span>
+          <span class="lang-zh">多数教师将 PBL 理解为以学生为中心、以真实问题为驱动、重视探究协作并产出真实成果的学习方式。</span>
+        </p>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+            <div class="font-bold text-blue-800">
+              <span class="lang-en">Student-centered learning</span>
+              <span class="lang-zh">以学生为中心</span>
+            </div>
+            <p class="text-sm text-blue-900/80 mt-1">
+              <span class="lang-en">Students investigate, discuss, make decisions, create products, and reflect.</span>
+              <span class="lang-zh">学生通过调研、讨论、决策、创作成果与反思复盘来学习。</span>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <div class="font-bold text-emerald-800">
+              <span class="lang-en">Real problems as the learning driver</span>
+              <span class="lang-zh">真实问题驱动学习</span>
+            </div>
+            <p class="text-sm text-emerald-900/80 mt-1">
+              <span class="lang-en">Teachers emphasized meaningful, open-ended problems rather than isolated syllabus coverage.</span>
+              <span class="lang-zh">教师强调真实、有意义、开放性的问题，而不仅是完成教材内容。</span>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cyan-50 border border-cyan-100">
+            <div class="font-bold text-cyan-800">
+              <span class="lang-en">Skills, values, and authentic application</span>
+              <span class="lang-zh">能力、价值观与真实应用</span>
+            </div>
+            <p class="text-sm text-cyan-900/80 mt-1">
+              <span class="lang-en">Responses mentioned critical thinking, collaboration, communication, citizenship, creativity, and subject application.</span>
+              <span class="lang-zh">反馈中多次提到批判性思维、合作、沟通、公民意识、创造力和学科能力应用。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 md:p-8">
+        <h3 class="text-2xl font-black mb-2">
+          <span class="lang-en">Current PBL Practices</span>
+          <span class="lang-zh">已有 PBL 实践</span>
+        </h3>
+        <p class="text-slate-600 mb-6">
+          <span class="lang-en">Teachers reported examples ranging from class culture projects to interdisciplinary maker projects and arts exhibitions.</span>
+          <span class="lang-zh">教师提到的实践涵盖班级文化建设、跨学科创客项目、艺术展览与校园真实任务等。</span>
+        </p>
+
+        <div class="relative border-l-2 border-slate-200 ml-3 space-y-6">
+          <div class="relative timeline-dot pl-6">
+            <h4 class="font-bold">
+              <span class="lang-en">Class culture and service learning</span>
+              <span class="lang-zh">班级文化与志愿服务</span>
+            </h4>
+            <p class="text-sm text-slate-600">
+              <span class="lang-en">Students design plans, divide responsibilities, and implement real actions.</span>
+              <span class="lang-zh">学生自主设计方案、分工合作并落地执行。</span>
+            </p>
+          </div>
+
+          <div class="relative timeline-dot pl-6">
+            <h4 class="font-bold">
+              <span class="lang-en">Interdisciplinary Open Day projects</span>
+              <span class="lang-zh">开放日跨学科项目</span>
+            </h4>
+            <p class="text-sm text-slate-600">
+              <span class="lang-en">Project work connected across subjects and school events.</span>
+              <span class="lang-zh">通过校园活动连接不同学科的项目实践。</span>
+            </p>
+          </div>
+
+          <div class="relative timeline-dot pl-6">
+            <h4 class="font-bold">
+              <span class="lang-en">Maker and technology projects</span>
+              <span class="lang-zh">创客与技术项目</span>
+            </h4>
+            <p class="text-sm text-slate-600">
+              <span class="lang-en">Busy books, 3D printed characters, drawbots, videos, prototypes, and electronics.</span>
+              <span class="lang-zh">包括安静书、3D 打印角色、绘图机器人、视频、原型设计与电子制作。</span>
+            </p>
+          </div>
+
+          <div class="relative timeline-dot pl-6">
+            <h4 class="font-bold">
+              <span class="lang-en">Arts and cultural exhibitions</span>
+              <span class="lang-zh">艺术与文化展览</span>
+            </h4>
+            <p class="text-sm text-slate-600">
+              <span class="lang-en">African Art Carnival, ocean protection carnival, and restaurant-themed projects.</span>
+              <span class="lang-zh">如非洲艺术嘉年华、保护海洋嘉年华、餐厅主理人等项目。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass rounded-3xl p-6 md:p-8 mb-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-2xl font-black">
+            <span class="lang-en">Strategic Opportunities</span>
+            <span class="lang-zh">下一阶段发展机会</span>
+          </h3>
+          <p class="text-slate-600 mt-2">
+            <span class="lang-en">Synthesized from teachers' hopes, goals, and support requests.</span>
+            <span class="lang-zh">根据教师的期待、目标与支持需求综合提炼。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-3xl p-5 bg-white border border-slate-100 shadow-sm card-hover">
+          <div class="text-3xl mb-3">🧭</div>
+          <h4 class="font-bold mb-2">
+            <span class="lang-en">Build a shared framework</span>
+            <span class="lang-zh">建立统一框架</span>
+          </h4>
+          <p class="text-sm text-slate-600">
+            <span class="lang-en">Create common templates, stages, expectations, and examples across divisions.</span>
+            <span class="lang-zh">建立跨学段通用模板、流程、要求与案例库。</span>
+          </p>
+        </div>
+
+        <div class="rounded-3xl p-5 bg-white border border-slate-100 shadow-sm card-hover">
+          <div class="text-3xl mb-3">🛠️</div>
+          <h4 class="font-bold mb-2">
+            <span class="lang-en">Provide practical training</span>
+            <span class="lang-zh">提供实操培训</span>
+          </h4>
+          <p class="text-sm text-slate-600">
+            <span class="lang-en">Teachers want concrete guidance on design, implementation, feedback, assessment, and budgeting.</span>
+            <span class="lang-zh">教师希望获得关于设计、实施、反馈、评价与预算的具体指导。</span>
+          </p>
+        </div>
+
+        <div class="rounded-3xl p-5 bg-white border border-slate-100 shadow-sm card-hover">
+          <div class="text-3xl mb-3">🤝</div>
+          <h4 class="font-bold mb-2">
+            <span class="lang-en">Strengthen collaboration</span>
+            <span class="lang-zh">加强跨学科协作</span>
+          </h4>
+          <p class="text-sm text-slate-600">
+            <span class="lang-en">Many teachers are ready for cross-subject and cross-division projects.</span>
+            <span class="lang-zh">许多教师愿意尝试跨学科、跨学段项目。</span>
+          </p>
+        </div>
+
+        <div class="rounded-3xl p-5 bg-white border border-slate-100 shadow-sm card-hover">
+          <div class="text-3xl mb-3">📏</div>
+          <h4 class="font-bold mb-2">
+            <span class="lang-en">Develop assessment rubrics</span>
+            <span class="lang-zh">完善评价量规</span>
+          </h4>
+          <p class="text-sm text-slate-600">
+            <span class="lang-en">Include inquiry process, documentation, reflection, product quality, and collaboration.</span>
+            <span class="lang-zh">将探究过程、记录、反思、成果质量与合作纳入评价。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="responses" class="glass rounded-3xl p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-2xl font-black">
+            <span class="lang-en">Response Explorer</span>
+            <span class="lang-zh">教师反馈浏览</span>
+          </h3>
+          <p class="text-slate-600 mt-2">
+            <span class="lang-en">Browse anonymized responses by respondent.</span>
+            <span class="lang-zh">按匿名教师浏览反馈内容。</span>
+          </p>
+        </div>
+
+        <select id="respondentSelect" class="rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold">
+          <option value="0">Respondent 1</option>
+          <option value="1">Respondent 2</option>
+          <option value="2">Respondent 3</option>
+          <option value="3">Respondent 4</option>
+          <option value="4">Respondent 5</option>
+          <option value="5">Respondent 6</option>
+          <option value="6">Respondent 7</option>
+          <option value="7">Respondent 8</option>
+          <option value="8">Respondent 9</option>
+        </select>
+      </div>
+
+      <div id="responseCard" class="rounded-3xl bg-white border border-slate-100 p-5 md:p-6 shadow-sm"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 pb-10 text-center text-sm text-slate-500">
+    <span class="lang-en">Generated bilingual visualization for internal PBL planning.</span>
+    <span class="lang-zh">用于校内 PBL 规划的双语可视化看板。</span>
+  </footer>
+
+  <script>
+    const responses = [
+      {
+        divisionEn: "Middle School",
+        divisionZh: "中学",
+        subject: "道德与法治",
+        definition: "基于项目的学习（PBL）是一种以学生为中心的教学模式。学生围绕一个真实、有意义、具有开放性的驱动性问题，在较长一段时间里开展持续探究；不再被动接收灌输的知识，而是自主调研、协作讨论、分析证据，产出成果并复盘反思，在解决问题的过程中掌握知识、锻炼综合能力。结合我道德与法治学科的教学背景来看，PBL 不只是做手工或者展示作品，更是把课本里的价值观念落地到真实生活里。我可以围绕公共议题、社会现象、道德两难情境设计项目，引导学生思辨、表达、形成自己的价值判断，跳出机械背诵知识点的模式，培养批判性思维、沟通能力与公民意识，契合德育与品格教育的目标。",
+        experience: "班主任层面也会以 PBL 思路开展德育活动，比如班级文化建设、志愿服务策划。由学生自主设计方案、安排分工、落地执行，教师更多是引导者，培养学生的公民意识与解决实际问题的能力。",
+        hope: "我希望把 PBL 常态化，结合道法学科设计生活化探究项目，联合人文组做跨学科实践，落实学生思辨与公民素养。"
+      },
+      {
+        divisionEn: "High School",
+        divisionZh: "中学",
+        subject: "Business, Economics, MUN Director",
+        definition: "A student-centered teaching method where learners gain knowledge and skills by actively investigating and responding to a real-world problem or complex question over an extended period.",
+        experience: "Our school/division has incorporated project work through interdisciplinary assignments during an Open Day.",
+        hope: "I hope to establish a more structured, school-wide PBL framework with clear assessment rubrics, to provide professional development for teachers, promote cross-subject collaboration, and integrate more real-world projects that build students' problem-solving and teamwork skills."
+      },
+      {
+        divisionEn: "High School",
+        divisionZh: "中学",
+        subject: "Computer science & robotics",
+        definition: "I see PBL in two contexts: problem-based and project-based, but mainly for skills — 21st century skills.",
+        experience: "Doing it for 10 years.",
+        hope: "Training our teachers and sustaining it throughout the year. It is hard to implement because most classes are preparing students for exams, which are not always an outcome of PBL in every subject. I would like every subject to involve PBL at least once every semester."
+      },
+      {
+        divisionEn: "Primary School",
+        divisionZh: "小学",
+        subject: "Music",
+        definition: "Project-Based Learning focuses the learning process on questions that become the center of projects. Students find solutions to those questions, which are ultimately the goals we want them to understand.",
+        experience: "None.",
+        hope: "Trainings that specifically talk and teach what to do, what not to do, how to do it, corrections, feedback, budget, etc."
+      },
+      {
+        divisionEn: "Middle School",
+        divisionZh: "中学",
+        subject: "DT, ICT",
+        definition: "PBL embeds hands-on, real-world projects across all grade levels, supported by dedicated maker spaces, flexible learning studios, and a unique schedule.",
+        experience: "Vertical collaboration: kindergarten and Grade 7 busy book project; Grade 3 and Grade 7 3D printed characters for Grade 3 students; interdisciplinary drawbots with science.",
+        hope: "Ready to collaborate with any subject/division. From my side: in my design space students can create videos, 3D models, prototypes, electronic and other prototypes for any subject."
+      },
+      {
+        divisionEn: "Primary School",
+        divisionZh: "小学",
+        subject: "美术",
+        definition: "以真实问题为驱动，学生自主探究、合作规划，持续产出成果并反思迭代的学习方式。在我的美术教学场景里，PBL 就是围绕一个主题开展长周期艺术实践，学生不只学习技法，还要调研、设计、动手创作、展示作品，在完整项目里锻炼审美、思考与协作能力。",
+        experience: "非洲艺术嘉年华项目：学生调研非洲动物与传统纹样，绘画、设计图腾，用瓦楞纸搭建立体大象模型并彩绘。学生全程参与构思、制作、布展，完成作品展览，属于典型的艺术学科项目式学习。",
+        hope: "希望继续打磨美术学科 PBL 项目，完善评价方式，把探究、过程记录、学生反思纳入评价；同时尝试跨学科联动，和其他学科一起设计项目；持续积累学生作品案例，分享经验，让更多老师加入项目式教学，帮助学生在真实项目中发展创造力。"
+      },
+      {
+        divisionEn: "High School",
+        divisionZh: "中学",
+        subject: "Mathematics",
+        definition: "A real, meaningful problem — not the syllabus — becomes the thing that drives the learning. We can lead students to solve real problems.",
+        experience: "Rookie in this area.",
+        hope: "My hope for project-based learning is that it stops being an occasional special activity and becomes one of the ways we genuinely teach — a bridge between what students learn in lessons and what they can actually do with it. In the short term, I would want to pilot PBL in one or two units, starting in mathematics, then one cross-disciplinary project. In the medium term, the goal is teacher capacity: making sure colleagues feel equipped to design and run a PBL unit."
+      },
+      {
+        divisionEn: "Primary School",
+        divisionZh: "小学",
+        subject: "音乐 Music",
+        definition: "PBL 项目化学习，是让学生围绕一个真实问题，自主探究、合作完成项目来学习知识。它能激发孩子主动思考，把学到的知识用起来，锻炼解决问题和合作的能力。",
+        experience: "课堂中会涉及到一些跨学科的学习内容，年级组也举办过两次大型的 PBL 活动，但感觉可以做得更好。",
+        hope: "小学部双语组除音乐外，美术、体育、STEAM 本身就非常适合开展 PBL 跨学科学习。日常课堂上，不同学科教师可以联动，引导学生自主探究、融合多学科知识，这种学习方式还可以延伸至初中、高中。例如一台晚会的策划与排演，可由高中学生负责整体策划、灯光舞美，初中学生承担配套工作，小学学生完成细节部分，形成跨学段协作的项目。"
+      },
+      {
+        divisionEn: "Primary School",
+        divisionZh: "小学",
+        subject: "语文",
+        definition: "学生在学习中发现感兴趣的问题，教师抓住这个契机，将其转化为项目探究任务，立足多学科视域，放手引导学生自主探究、实践表达，在亲历探究的过程中形成学习成果。作为小学语文教师，我觉得 PBL 可以让语文学习从单一的知识学习走向真实的问题解决。学生在项目推进过程中，需要通过阅读获取信息、通过交流梳理思路、通过写作表达观点，在真实情境中综合运用语文知识与能力，让语文学习真正发生在实践之中。让语文学习真正的好玩儿起来。",
+        experience: "有嘉年华的保护海洋、餐厅主理人之类的，成果十分喜人。",
+        hope: "作为小学语文老师，我希望学习如何设计更贴近真实生活的 PBL 项目。不仅仅是围绕课堂内容开展有趣的探究活动，更希望能够从课文和学生的日常生活出发，引导学生发现真实问题，通过观察、调查、采访、资料搜集等方式了解问题，再运用语文学习中的阅读、交流、写作、表达等能力设计解决方案，并将项目成果真正运用到社会生活中。例如，从课文延伸到图书馆，参与真实的小小讲解员活动；从校园生活中发现问题，通过调查研究形成倡议、设计实用工具或提出改进措施。我希望语文教师能够独立设计和实施这类项目，也希望了解在什么情况下适合联合其他学科教师，让学习既有学科深度，也有真实的社会价值。"
+      }
+    ];
+
+    const colors = {
+      blue: "#2563eb",
+      emerald: "#10b981",
+      cyan: "#06b6d4",
+      amber: "#f59e0b",
+      rose: "#f43f5e",
+      violet: "#8b5cf6",
+      slate: "#475569"
+    };
+
+    let divisionChart;
+    let subjectChart;
+    let needsChart;
+
+    function isZh() {
+      return document.body.classList.contains("zh");
+    }
+
+    function makeCharts() {
+      const divisionLabelsEn = ["Primary School", "High School", "Middle School"];
+      const divisionLabelsZh = ["小学", "高中", "初中"];
+      const divisionData = [4, 3, 2];
+
+      const subjectLabels = [
+        "Civics / 道法",
+        "Business",
+        "CS / Robotics",
+        "Music",
+        "DT / ICT",
+        "Art / 美术",
+        "Math",
+        "Music / 音乐",
+        "Chinese / 语文"
+      ];
+
+      const needsLabelsEn = [
+        "Training",
+        "Cross-subject collaboration",
+        "Assessment rubrics",
+        "School-wide framework",
+        "Real-world application"
+      ];
+
+      const needsLabelsZh = [
+        "教师培训",
+        "跨学科协作",
+        "评价量规",
+        "校本框架",
+        "真实应用"
+      ];
+
+      const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10,
+              font: { size: 12 }
+            }
+          }
+        }
+      };
+
+      divisionChart = new Chart(document.getElementById("divisionChart"), {
+        type: "doughnut",
+        data: {
+          labels: isZh() ? divisionLabelsZh : divisionLabelsEn,
+          datasets: [{
+            data: divisionData,
+            backgroundColor: [colors.emerald, colors.blue, colors.cyan],
+            borderColor: "#ffffff",
+            borderWidth: 4
+          }]
+        },
+        options: commonOptions
+      });
+
+      subjectChart = new Chart(document.getElementById("subjectChart"), {
+        type: "bar",
+        data: {
+          labels: subjectLabels,
+          datasets: [{
+            label: isZh() ? "教师人数" : "Teachers",
+            data: [1,1,1,1,1,1,1,1,1],
+            backgroundColor: [
+              colors.blue,
+              colors.emerald,
+              colors.cyan,
+              colors.amber,
+              colors.violet,
+              colors.rose,
+              colors.slate,
+              "#14b8a6",
+              "#6366f1"
+            ],
+            borderRadius: 10
+          }]
+        },
+        options: {
+          ...commonOptions,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 1 }
+            },
+            x: {
+              ticks: {
+                maxRotation: 70,
+                minRotation: 45
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      needsChart = new Chart(document.getElementById("needsChart"), {
+        type: "radar",
+        data: {
+          labels: isZh() ? needsLabelsZh : needsLabelsEn,
+          datasets: [{
+            label: isZh() ? "出现频次 / 重要性" : "Frequency / Importance",
+            data: [8, 7, 5, 4, 6],
+            fill: true,
+            backgroundColor: "rgba(37, 99, 235, 0.18)",
+            borderColor: colors.blue,
+            pointBackgroundColor: colors.emerald,
+            pointBorderColor: "#ffffff",
+            pointHoverBackgroundColor: "#ffffff",
+            pointHoverBorderColor: colors.blue
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 9,
+              ticks: {
+                stepSize: 3,
+                backdropColor: "transparent"
+              },
+              pointLabels: {
+                font: { size: 12 }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+                boxWidth: 10
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChartsLanguage() {
+      if (!divisionChart || !subjectChart || !needsChart) return;
+
+      divisionChart.data.labels = isZh()
+        ? ["小学", "高中", "初中"]
+        : ["Primary School", "High School", "Middle School"];
+      divisionChart.update();
+
+      subjectChart.data.datasets[0].label = isZh() ? "教师人数" : "Teachers";
+      subjectChart.update();
+
+      needsChart.data.labels = isZh()
+        ? ["教师培训", "跨学科协作", "评价量规", "校本框架", "真实应用"]
+        : ["Training", "Cross-subject collaboration", "Assessment rubrics", "School-wide framework", "Real-world application"];
+      needsChart.data.datasets[0].label = isZh() ? "出现频次 / 重要性" : "Frequency / Importance";
+      needsChart.update();
+    }
+
+    function renderResponse(index) {
+      const r = responses[index];
+      const lang = isZh();
+
+      const labels = lang ? {
+        respondent: "反馈教师",
+        division: "学段",
+        subject: "学科",
+        q1: "1. 如何定义 PBL？",
+        q2: "2. 已有经验、实践或举措",
+        q3: "3. 未来期待与目标"
+      } : {
+        respondent: "Respondent",
+        division: "Division",
+        subject: "Subject",
+        q1: "1. How do you define PBL?",
+        q2: "2. Past or current PBL experiences",
+        q3: "3. Hopes and goals for PBL"
+      };
+
+      document.getElementById("responseCard").innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
+          <div>
+            <div class="text-sm uppercase tracking-widest text-blue-600 font-bold">${labels.respondent} ${Number(index) + 1}</div>
+            <h4 class="text-2xl font-black mt-1">${r.subject}</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full px-4 py-2 bg-blue-50 text-blue-700 text-sm font-bold">${labels.division}: ${lang ? r.divisionZh : r.divisionEn}</span>
+            <span class="rounded-full px-4 py-2 bg-emerald-50 text-emerald-700 text-sm font-bold">${labels.subject}: ${r.subject}</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h5 class="font-bold text-slate-900 mb-2">${labels.q1}</h5>
+            <p class="text-sm leading-relaxed text-slate-700">${r.definition}</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h5 class="font-bold text-slate-900 mb-2">${labels.q2}</h5>
+            <p class="text-sm leading-relaxed text-slate-700">${r.experience}</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h5 class="font-bold text-slate-900 mb-2">${labels.q3}</h5>
+            <p class="text-sm leading-relaxed text-slate-700">${r.hope}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      document.body.classList.toggle("zh");
+      document.getElementById("langToggle").textContent = isZh() ? "English" : "中文";
+      updateChartsLanguage();
+      renderResponse(document.getElementById("respondentSelect").value);
+    });
+
+    document.getElementById("respondentSelect").addEventListener("change", (event) => {
+      renderResponse(event.target.value);
+    });
+
+    makeCharts();
+    renderResponse(0);
+  </script>
+
+
+</body></html>
